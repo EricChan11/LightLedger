@@ -121,7 +121,7 @@ public static class L {
         {"金额必须大于 0，且不超过一万亿。", new string[]{"金额必须大于 0，且不超过一万亿。","金額は 0 より大きく、1 兆以下にしてください。","Amount must be greater than zero and at most one trillion."}},
         {" 金额最多允许 ", new string[]{" 金额最多允许 "," の小数点以下の最大桁数："," maximum decimal places: "}},
         {" 位小数。", new string[]{" 位小数。"," 桁。","."}},
-        {"请输入有效金额，例如 25.50，不要填写千位分隔符。", new string[]{"请输入有效金额，例如 25.50，不要填写千位分隔符。","25.50 のような金額を入力してください。桁区切りは使用しないでください。","Enter an amount such as 25.50, without thousands separators."}},
+        {"请输入有效金额，例如 25.50 或 1,234.50。", new string[]{"请输入有效金额，例如 25.50 或 1,234.50。","25.50 または 1,234.50 のように入力してください。","Enter an amount such as 25.50 or 1,234.50."}},
         {"分类必须为 1–50 个字符。", new string[]{"分类必须为 1–50 个字符。","分類は 1～50 文字で入力してください。","Category must contain 1–50 characters."}},
         {"请先选择一条账目。", new string[]{"请先选择一条账目。","記録を選択してください。","Select an entry first."}},
         {"这条记录已不存在。", new string[]{"这条记录已不存在。","この記録は存在しません。","This entry no longer exists."}},

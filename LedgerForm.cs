@@ -122,7 +122,7 @@ public class LedgerForm : Form {
         } catch(Exception ex){MessageBox.Show(this,ex.Message,L.T("读取失败"));}
     }
     void Save() {
-        decimal value; if(!decimal.TryParse(amount.Text.Trim(),NumberStyles.AllowDecimalPoint,CultureInfo.CurrentCulture,out value))throw new Exception(L.T("请输入有效金额，例如 25.50，不要填写千位分隔符。"));
+        decimal value; string normalizedAmount=amount.Text.Trim().Replace(",",""); if(!decimal.TryParse(normalizedAmount,NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out value))throw new Exception(L.T("请输入有效金额，例如 25.50 或 1,234.50。"));
         long minor=Minor(value,CurrencyCode); string cat=L.CategoryKey(category.Text.Trim()); if(cat.Length==0 || cat.Length>50)throw new Exception(L.T("分类必须为 1–50 个字符。"));
         string now=DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture);
         string fields="day="+LedgerDb.Q(day.Value.ToString("yyyy-MM-dd"))+",kind="+LedgerDb.Q(KindCode)+",amount="+minor+",currency="+LedgerDb.Q(CurrencyCode)+",category="+LedgerDb.Q(cat)+",note="+LedgerDb.Q(note.Text.Trim())+",updated_at="+LedgerDb.Q(now);
