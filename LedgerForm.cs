@@ -47,7 +47,7 @@ public class LedgerForm : Form {
         kind.DropDownStyle=ComboBoxStyle.DropDownList; kind.Items.AddRange(new string[]{L.T("支出"),L.T("收入")}); kind.SelectedIndex=0; AddField(editor,L.T("类型"),kind);
         currency.DropDownStyle=ComboBoxStyle.DropDownList; foreach(string code in Currencies)currency.Items.Add(new CurrencyItem(code)); currency.SelectedIndex=0; AddField(editor,L.T("币种（CNY 人民币 / JPY 日元）"),currency);
         AddField(editor,L.T("金额（填写正数）"),amount); category.Items.AddRange(new string[]{L.T("餐饮"),L.T("交通"),L.T("购物"),L.T("住房"),L.T("娱乐"),L.T("医疗"),L.T("工资"),L.T("奖金"),L.T("其他")}); category.Text=L.T("餐饮"); AddField(editor,L.T("分类"),category);
-        note.MaxLength=1000; AddField(editor,L.T("备注"),note); save=Btn(L.T("保存这笔账"),Save); save.Width=235; save.BackColor=Color.FromArgb(25,111,95); save.ForeColor=Color.White; editor.Controls.Add(save);
+        note.MaxLength=1000; AddField(editor,L.T("备注"),note); save=Btn(L.T("保存这笔账"),Save); save.Width=235; save.BackColor=Color.FromArgb(25,111,95); save.ForeColor=Color.White; editor.Controls.Add(save); AcceptButton=save;
         var actions=new FlowLayoutPanel{Width=240,Height=78}; actions.Controls.Add(Btn(L.T("编辑所选"),delegate{Edit();})); actions.Controls.Add(Btn(L.T("删除所选"),Delete)); editor.Controls.Add(actions);
         var googleCalendar=Btn(L.T("添加到 Google 日历"),AddToGoogleCalendar); googleCalendar.Width=235; editor.Controls.Add(googleCalendar);
         var currencyAudit=Btn(L.T("检查疑似日元"),CheckPossibleJpy); currencyAudit.Width=235; editor.Controls.Add(currencyAudit);
